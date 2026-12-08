@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-lyra",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/styles/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@dev-trivia-app/ui/components",
+    "utils": "@dev-trivia-app/ui/lib/utils",
+    "hooks": "@dev-trivia-app/ui/hooks",
+    "lib": "@dev-trivia-app/ui/lib",
+    "ui": "@dev-trivia-app/ui/components"
+  },
+  "menuColor": "default",
+  "menuAccent": "subtle",
+  "registries": {}
+}

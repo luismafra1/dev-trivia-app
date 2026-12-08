@@ -1,0 +1,32 @@
+{
+  "name": "dev-trivia-app",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm -r dev",
+    "build": "pnpm -r --if-present build",
+    "check-types": "pnpm -r check-types",
+    "dev:web": "pnpm --filter web dev",
+    "dev:server": "pnpm --filter server dev",
+    "db:push": "pnpm --filter @dev-trivia-app/db db:push",
+    "db:studio": "pnpm --filter @dev-trivia-app/db db:studio",
+    "db:generate": "pnpm --filter @dev-trivia-app/db db:generate",
+    "db:migrate": "pnpm --filter @dev-trivia-app/db db:migrate",
+    "env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./packages/db/",
+    "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./packages/db/"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@dev-trivia-app/config": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "varlock": "catalog:"
+  },
+  "packageManager": "pnpm@12.26.0"
+}
