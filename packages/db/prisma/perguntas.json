@@ -1,0 +1,302 @@
+[
+  {
+    "categoria": "Desenvolvimento Web",
+    "pergunta": "Qual método HTTP é usado normalmente para criar um recurso?",
+    "correta": "POST",
+    "erradas": [
+      "GET",
+      "DELETE",
+      "HEAD"
+    ]
+  },
+  {
+    "categoria": "Desenvolvimento Web",
+    "pergunta": "O que indica o status HTTP 404?",
+    "correta": "Recurso não encontrado",
+    "erradas": [
+      "Erro interno do servidor",
+      "Requisição não autenticada",
+      "Recurso criado"
+    ]
+  },
+  {
+    "categoria": "Desenvolvimento Web",
+    "pergunta": "O que indica o status HTTP 401?",
+    "correta": "Falta autenticação válida",
+    "erradas": [
+      "Recurso removido",
+      "Servidor indisponível",
+      "Redirecionamento permanente"
+    ]
+  },
+  {
+    "categoria": "Desenvolvimento Web",
+    "pergunta": "Qual destes métodos HTTP é idempotente por definição?",
+    "correta": "PUT",
+    "erradas": [
+      "POST",
+      "PATCH",
+      "CONNECT"
+    ]
+  },
+  {
+    "categoria": "Desenvolvimento Web",
+    "pergunta": "Para que serve o CORS?",
+    "correta": "Controlar o acesso entre origens diferentes no navegador",
+    "erradas": [
+      "Criptografar o banco de dados",
+      "Comprimir arquivos CSS",
+      "Armazenar sessões no servidor"
+    ]
+  },
+  {
+    "categoria": "Desenvolvimento Web",
+    "pergunta": "No React, para que serve a prop key em listas?",
+    "correta": "Identificar os itens entre renderizações",
+    "erradas": [
+      "Criptografar os dados",
+      "Definir a ordem do CSS",
+      "Criar uma variável global"
+    ]
+  },
+  {
+    "categoria": "Desenvolvimento Web",
+    "pergunta": "Qual hook do React guarda estado em um componente?",
+    "correta": "useState",
+    "erradas": [
+      "useMemo",
+      "useId",
+      "useContext"
+    ]
+  },
+  {
+    "categoria": "Desenvolvimento Web",
+    "pergunta": "O que o operador === compara em JavaScript?",
+    "correta": "Valor e tipo, sem conversão",
+    "erradas": [
+      "Apenas o valor, com conversão",
+      "Apenas o tipo",
+      "Apenas o tamanho"
+    ]
+  },
+  {
+    "categoria": "Desenvolvimento Web",
+    "pergunta": "No box model do CSS, o que fica entre o conteúdo e a borda?",
+    "correta": "padding",
+    "erradas": [
+      "margin",
+      "outline",
+      "gap"
+    ]
+  },
+  {
+    "categoria": "Desenvolvimento Web",
+    "pergunta": "Qual armazenamento do navegador é apagado ao fechar a aba?",
+    "correta": "sessionStorage",
+    "erradas": [
+      "localStorage",
+      "IndexedDB",
+      "Cache Storage"
+    ]
+  },
+  {
+    "categoria": "Algoritmos e Complexidade",
+    "pergunta": "Qual a complexidade de tempo da busca binária no pior caso?",
+    "correta": "O(log n)",
+    "erradas": [
+      "O(1)",
+      "O(n)",
+      "O(n log n)"
+    ]
+  },
+  {
+    "categoria": "Algoritmos e Complexidade",
+    "pergunta": "Qual a complexidade do merge sort no pior caso?",
+    "correta": "O(n log n)",
+    "erradas": [
+      "O(n)",
+      "O(n²)",
+      "O(log n)"
+    ]
+  },
+  {
+    "categoria": "Algoritmos e Complexidade",
+    "pergunta": "Qual a complexidade do quicksort no pior caso?",
+    "correta": "O(n²)",
+    "erradas": [
+      "O(n log n)",
+      "O(n)",
+      "O(log n)"
+    ]
+  },
+  {
+    "categoria": "Algoritmos e Complexidade",
+    "pergunta": "Qual a complexidade de espaço extra do merge sort comum em arrays?",
+    "correta": "O(n)",
+    "erradas": [
+      "O(1)",
+      "O(n²)",
+      "O(n³)"
+    ]
+  },
+  {
+    "categoria": "Algoritmos e Complexidade",
+    "pergunta": "Qual requisito a busca binária exige dos dados?",
+    "correta": "Estarem ordenados",
+    "erradas": [
+      "Não terem números negativos",
+      "Terem tamanho par",
+      "Estarem em uma lista ligada"
+    ]
+  },
+  {
+    "categoria": "Algoritmos e Complexidade",
+    "pergunta": "Dois laços aninhados, cada um de 0 até n, com trabalho constante, custam:",
+    "correta": "O(n²)",
+    "erradas": [
+      "O(n)",
+      "O(2n)",
+      "O(log n)"
+    ]
+  },
+  {
+    "categoria": "Algoritmos e Complexidade",
+    "pergunta": "Qual algoritmo encontra o menor caminho em grafos com pesos não negativos?",
+    "correta": "Dijkstra",
+    "erradas": [
+      "Busca binária",
+      "Kruskal",
+      "Counting sort"
+    ]
+  },
+  {
+    "categoria": "Algoritmos e Complexidade",
+    "pergunta": "Qual técnica guarda resultados de subproblemas para não recalculá-los?",
+    "correta": "Memoização",
+    "erradas": [
+      "Recursão de cauda",
+      "Busca linear",
+      "Particionamento"
+    ]
+  },
+  {
+    "categoria": "Algoritmos e Complexidade",
+    "pergunta": "Qual a complexidade da busca linear no pior caso?",
+    "correta": "O(n)",
+    "erradas": [
+      "O(1)",
+      "O(log n)",
+      "O(n²)"
+    ]
+  },
+  {
+    "categoria": "Algoritmos e Complexidade",
+    "pergunta": "O que toda função recursiva precisa para terminar?",
+    "correta": "Um caso base alcançável",
+    "erradas": [
+      "Um laço for",
+      "Uma variável global",
+      "Um array ordenado"
+    ]
+  },
+  {
+    "categoria": "Estruturas de Dados",
+    "pergunta": "Qual estrutura segue a regra LIFO?",
+    "correta": "Pilha",
+    "erradas": [
+      "Fila",
+      "Árvore",
+      "Grafo"
+    ]
+  },
+  {
+    "categoria": "Estruturas de Dados",
+    "pergunta": "Qual estrutura segue a regra FIFO?",
+    "correta": "Fila",
+    "erradas": [
+      "Pilha",
+      "Heap",
+      "Conjunto"
+    ]
+  },
+  {
+    "categoria": "Estruturas de Dados",
+    "pergunta": "Qual o custo médio de busca por chave em uma tabela hash?",
+    "correta": "O(1)",
+    "erradas": [
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ]
+  },
+  {
+    "categoria": "Estruturas de Dados",
+    "pergunta": "Qual o custo de acessar um item de um array pelo índice?",
+    "correta": "O(1)",
+    "erradas": [
+      "O(n)",
+      "O(log n)",
+      "O(n²)"
+    ]
+  },
+  {
+    "categoria": "Estruturas de Dados",
+    "pergunta": "Qual o custo de inserir no início de uma lista ligada, tendo o ponteiro para o início?",
+    "correta": "O(1)",
+    "erradas": [
+      "O(n)",
+      "O(log n)",
+      "O(n log n)"
+    ]
+  },
+  {
+    "categoria": "Estruturas de Dados",
+    "pergunta": "Qual percurso de uma árvore binária de busca visita os valores em ordem crescente?",
+    "correta": "Em ordem (in-order)",
+    "erradas": [
+      "Pré-ordem",
+      "Pós-ordem",
+      "Por níveis"
+    ]
+  },
+  {
+    "categoria": "Estruturas de Dados",
+    "pergunta": "Em um min-heap, onde está o menor elemento?",
+    "correta": "Na raiz",
+    "erradas": [
+      "Na última folha",
+      "No meio do array",
+      "No filho mais à direita"
+    ]
+  },
+  {
+    "categoria": "Estruturas de Dados",
+    "pergunta": "Qual o pior caso de busca em uma árvore binária de busca não balanceada?",
+    "correta": "O(n)",
+    "erradas": [
+      "O(1)",
+      "O(log n)",
+      "O(n log n)"
+    ]
+  },
+  {
+    "categoria": "Estruturas de Dados",
+    "pergunta": "Qual estrutura é usada normalmente na busca em largura (BFS)?",
+    "correta": "Fila",
+    "erradas": [
+      "Pilha",
+      "Árvore AVL",
+      "Trie"
+    ]
+  },
+  {
+    "categoria": "Estruturas de Dados",
+    "pergunta": "Qual estrutura é indicada para buscar palavras por prefixo?",
+    "correta": "Trie",
+    "erradas": [
+      "Pilha",
+      "Fila",
+      "Lista ligada"
+    ]
+  }
+]

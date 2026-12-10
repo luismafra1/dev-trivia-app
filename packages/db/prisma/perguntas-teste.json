@@ -1,0 +1,52 @@
+[
+  {
+    "categoria": "Teste",
+    "pergunta": "Pergunta de teste 1",
+    "correta": "Alternativa certa",
+    "erradas": [
+      "Errada A",
+      "Errada B",
+      "Errada C"
+    ]
+  },
+  {
+    "categoria": "Teste",
+    "pergunta": "Pergunta de teste 2",
+    "correta": "Alternativa certa",
+    "erradas": [
+      "Errada A",
+      "Errada B",
+      "Errada C"
+    ]
+  },
+  {
+    "categoria": "Teste",
+    "pergunta": "Pergunta de teste 3",
+    "correta": "Alternativa certa",
+    "erradas": [
+      "Errada A",
+      "Errada B",
+      "Errada C"
+    ]
+  },
+  {
+    "categoria": "Teste",
+    "pergunta": "Pergunta de teste 4",
+    "correta": "Alternativa certa",
+    "erradas": [
+      "Errada A",
+      "Errada B",
+      "Errada C"
+    ]
+  },
+  {
+    "categoria": "Teste",
+    "pergunta": "Pergunta de teste 5",
+    "correta": "Alternativa certa",
+    "erradas": [
+      "Errada A",
+      "Errada B",
+      "Errada C"
+    ]
+  }
+]
