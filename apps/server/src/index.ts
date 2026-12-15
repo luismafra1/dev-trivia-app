@@ -19,8 +19,21 @@ app.get("/", (_req, res) => {
   res.status(200).send("OK");
 });
 
-app.get("/api/questions", async (_req, res) => {
+app.get("/api/categories", async (_req, res) => {
+  const categories = await db.category.findMany();
+  res.json(categories);
+});
+
+app.get("/api/questions", async (req, res) => {
+  const ids =
+    req.query.categories?.toString().split(",").filter(Boolean).map(Number) ??
+    [];
+  if (ids.some((id) => !Number.isInteger(id))) {
+    return res.status(400).json({ error: "Invalid category IDs" });
+  }
+  const where = ids.length > 0 ? { categoryId: { in: ids } } : undefined;
   const questions = await db.question.findMany({
+    where,
     include: {
       category: { select: { name: true } },
       options: { select: { id: true, text: true } },
