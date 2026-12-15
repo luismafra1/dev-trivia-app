@@ -18,6 +18,11 @@ type AnswerResult = {
   correctOptionId: number;
 };
 
+type Score = {
+  correct: number;
+  wrong: number;
+};
+
 function getButtonClassName(
   optionId: number,
   selectedOptionId: number | null,
@@ -42,6 +47,8 @@ export default function Home() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [selectedOptionId, setSelectedOptionId] = useState<number | null>(null);
   const [answerResult, setAnswerResult] = useState<AnswerResult | null>(null);
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [score, setScore] = useState<Score>({ correct: 0, wrong: 0 });
 
   useEffect(() => {
     async function fetchQuestions() {
@@ -62,16 +69,17 @@ export default function Home() {
   return (
     <div className="container mx-auto max-w-3xl px-4 py-2">
       <section className="rounded-lg border p-4">
-        <h1 className="mb-2 font-medium">Home</h1>
         {questions.length > 0 ? (
-          <div>
-            <p className="font-semibold">{questions[0].text}</p>
-            <ul>
-              {questions[0].options.map((option) => (
-                <li key={option.id} className={`p-2 `}>
+          <div className="flex flex-col items-center">
+            <p className="font-bold text-2xl mt-2 mb-5">
+              {questions[currentIndex].text}
+            </p>
+            <ul className="w-3/5">
+              {questions[currentIndex].options.map((option) => (
+                <li key={option.id} className="p-2 flex flex-col items-center">
                   <button
                     type="button"
-                    className={`cursor-pointer rounded px-2 py-1 text-white ${getButtonClassName(option.id, selectedOptionId, answerResult)}`}
+                    className={`w-4/5 cursor-pointer rounded px-2 py-1 text-white ${getButtonClassName(option.id, selectedOptionId, answerResult)}`}
                     disabled={selectedOptionId !== null}
                     onClick={async () => {
                       setSelectedOptionId(option.id);
@@ -93,7 +101,13 @@ export default function Home() {
                             `Error submitting answer: ${answerData.statusText}`,
                           );
                         }
-                        setAnswerResult(await answerData.json());
+                        const answer: AnswerResult = await answerData.json();
+                        const scoreKey = answer.correct ? "correct" : "wrong";
+                        setAnswerResult(answer);
+                        setScore((prev) => ({
+                          ...prev,
+                          [scoreKey]: prev[scoreKey] + 1,
+                        }));
                       } catch (error) {
                         console.error("Error submitting answer:", error);
                         setSelectedOptionId(null);
@@ -105,6 +119,26 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <div className="flex items-center justify-between p-2 mt-10 w-full">
+              <button
+                type="button"
+                className="cursor-pointer rounded px-2 py-1 text-white bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                onClick={() => {
+                  setCurrentIndex((prev) => prev + 1);
+                  setAnswerResult(null);
+                  setSelectedOptionId(null);
+                }}
+                disabled={answerResult === null}
+              >
+                Próxima Pergunta
+              </button>
+              <p>
+                Pontuação:{" "}
+                <span>
+                  {score.correct}/{score.correct + score.wrong}
+                </span>
+              </p>
+            </div>
           </div>
         ) : (
           <p>No questions available.</p>
