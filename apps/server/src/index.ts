@@ -31,9 +31,11 @@ app.get("/api/questions", async (req, res) => {
   if (ids.some((id) => !Number.isInteger(id))) {
     return res.status(400).json({ error: "Invalid category IDs" });
   }
-  const where = ids.length > 0 ? { categoryId: { in: ids } } : undefined;
+  if (ids.length === 0) {
+    return res.status(400).json({ error: "No category IDs provided" });
+  }
   const questions = await db.question.findMany({
-    where,
+    where: { categoryId: { in: ids } },
     include: {
       category: { select: { name: true } },
       options: { select: { id: true, text: true } },
