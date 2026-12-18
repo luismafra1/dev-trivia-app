@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import embaralhar from "../lib/shuffle";
 
 type Option = {
   id: number;
@@ -50,6 +51,44 @@ function getButtonClassName(
   return "bg-gray-500";
 }
 
+async function fetchQuestions(
+  categoryIds: number[],
+): Promise<Question[] | undefined> {
+  try {
+    const response = await fetch(
+      `${import.meta.env.VITE_SERVER_URL}/api/questions?categories=${categoryIds.join(",")}`,
+    );
+    if (!response.ok) {
+      console.error("Error fetching questions:", response.statusText);
+      return;
+    }
+    const data = (await response.json()) as Question[];
+    const shuffledData = embaralhar(data);
+    return shuffledData.map((question: Question) => ({
+      ...question,
+      options: embaralhar(question.options),
+    }));
+  } catch (error) {
+    console.error("Error fetching questions:", error);
+    return;
+  }
+}
+
+async function fetchCategories(): Promise<Category[] | undefined> {
+  try {
+    const response = await fetch(
+      `${import.meta.env.VITE_SERVER_URL}/api/categories`,
+    );
+    if (!response.ok) {
+      throw new Error(response.statusText);
+    }
+    return (await response.json()) as Category[];
+  } catch (error) {
+    console.error("Error fetching categories:", error);
+    return;
+  }
+}
+
 export default function Home() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [selectedOptionId, setSelectedOptionId] = useState<number | null>(null);
@@ -62,44 +101,19 @@ export default function Home() {
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  async function fetchQuestions(
-    categoryIds: number[],
-  ): Promise<Question[] | undefined> {
-    try {
-      const response = await fetch(
-        `${import.meta.env.VITE_SERVER_URL}/api/questions?categories=${categoryIds.join(",")}`,
+  async function handleLoadCategories() {
+    const data = await fetchCategories();
+    if (data === undefined) {
+      setErrorMessage(
+        "Não foi possível carregar as categorias. Tente novamente.",
       );
-      if (!response.ok) {
-        console.error("Error fetching questions:", response.statusText);
-        return;
-      }
-      const data = await response.json();
-      return data;
-    } catch (error) {
-      console.error("Error fetching questions:", error);
       return;
     }
+    setCategories(data);
   }
 
   useEffect(() => {
-    async function fetchCategories() {
-      try {
-        const response = await fetch(
-          `${import.meta.env.VITE_SERVER_URL}/api/categories`,
-        );
-        if (!response.ok) {
-          throw new Error(response.statusText);
-        }
-        setCategories(await response.json());
-      } catch (error) {
-        console.error("Error fetching categories:", error);
-        setErrorMessage(
-          "Não foi possível carregar as categorias. Tente novamente.",
-        );
-      }
-    }
-
-    fetchCategories();
+    handleLoadCategories();
   }, []);
 
   const currentQuestion = questions[currentIndex];
@@ -114,7 +128,7 @@ export default function Home() {
       const questionsData = await fetchQuestions(selectedCategories);
       if (questionsData === undefined) {
         setErrorMessage(
-          "Nao foi possivel carregar as perguntas. Tente novamente.",
+          "Não foi possível carregar as perguntas. Tente novamente.",
         );
         return;
       }
@@ -154,6 +168,7 @@ export default function Home() {
                 key={category.id}
                 type="button"
                 className={`px-4 py-2 rounded-full ${selectedCategories.includes(category.id) ? "bg-blue-500 text-white" : "bg-gray-200 text-gray-700"}`}
+                aria-pressed={selectedCategories.includes(category.id)}
                 onClick={() => {
                   setErrorMessage(null);
                   setSelectedCategories((prev) =>
@@ -169,20 +184,37 @@ export default function Home() {
           </div>
           <button
             type="button"
-            className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded"
+            className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded disabled:opacity-50 disabled:cursor-not-allowed"
             onClick={() => {
               setErrorMessage(null);
               setSelectedCategories(categories.map((category) => category.id));
             }}
+            disabled={categories.length === 0}
           >
             Selecionar todas as categorias
           </button>
           {errorMessage && <p className="text-red-500 mt-2">{errorMessage}</p>}
+          {errorMessage && categories.length === 0 && (
+            <button
+              type="button"
+              className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mt-4"
+              onClick={() => {
+                setErrorMessage(null);
+                handleLoadCategories();
+              }}
+            >
+              Tentar novamente
+            </button>
+          )}
           <button
             type="button"
-            className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded"
+            className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded disabled:opacity-50 disabled:cursor-not-allowed"
             onClick={handleStartQuiz}
-            disabled={selectedCategories.length === 0 || loading}
+            disabled={
+              selectedCategories.length === 0 ||
+              loading ||
+              categories.length === 0
+            }
           >
             {loading ? "Carregando perguntas..." : "Iniciar Quiz"}
           </button>
@@ -201,6 +233,7 @@ export default function Home() {
                   onClick={async () => {
                     setSelectedOptionId(option.id);
                     try {
+                      setErrorMessage(null);
                       const answerData = await fetch(
                         `${import.meta.env.VITE_SERVER_URL}/api/answers`,
                         {
@@ -227,6 +260,9 @@ export default function Home() {
                       }));
                     } catch (error) {
                       console.error("Error submitting answer:", error);
+                      setErrorMessage(
+                        "Não foi possível enviar a resposta. Tente novamente.",
+                      );
                       setSelectedOptionId(null);
                     }
                   }}
@@ -236,6 +272,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          {errorMessage && <p className="text-red-500 mt-2">{errorMessage}</p>}
           <div className="flex items-center justify-between p-2 mt-10 w-full">
             <button
               type="button"

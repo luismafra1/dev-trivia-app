@@ -10,18 +10,23 @@ type Item = {
 };
 
 // Lê o DATABASE_URL do .env do servidor
-process.loadEnvFile(fileURLToPath(new URL("../../../apps/server/.env", import.meta.url)));
+process.loadEnvFile(
+  fileURLToPath(new URL("../../../apps/server/.env", import.meta.url)),
+);
 const prisma = createPrismaClient({ DATABASE_URL: process.env.DATABASE_URL! });
 
 // Sem argumento, usa as perguntas de teste
 const arquivo = process.argv[2] ?? "perguntas-teste.json";
-const itens: Item[] = JSON.parse(readFileSync(new URL(arquivo, import.meta.url), "utf-8"));
+const itens: Item[] = JSON.parse(
+  readFileSync(new URL(arquivo, import.meta.url), "utf-8"),
+);
 
-const embaralhar = <T>(lista: T[]) =>
-  lista
+function embaralhar<T>(lista: T[]): T[] {
+  return lista
     .map((valor) => ({ valor, ordem: Math.random() }))
     .sort((a, b) => a.ordem - b.ordem)
     .map(({ valor }) => valor);
+}
 
 // Apaga os dados antigos (filhos antes dos pais)
 await prisma.option.deleteMany();
